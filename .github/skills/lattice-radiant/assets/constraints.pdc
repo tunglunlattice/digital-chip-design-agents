@@ -1,0 +1,38 @@
+# ============================================================================
+# Lattice Radiant Physical Design Constraints (.pdc)
+# ============================================================================
+# Template — replace {{...}} placeholders with actual values.
+# Syntax: Nexus / CertusPro-NX / CrossLink-NX (Radiant .pdc format)
+# For ECP5/MachXO legacy: use .lpf format instead (LOCATE / IOBUF).
+#
+# CRITICAL: Pin names are package-specific. Do NOT guess pin locations.
+# Use the Radiant Pin Planner GUI or the device datasheet pin table to
+# obtain valid pin names for your target package.
+#
+# Common DRC errors from invalid .pdc:
+#   71003010 — "port assigned to a nonexistent pin" (wrong pin name)
+#   71003018 — "port cannot be placed in bank" (IO_TYPE incompatible with bank)
+#
+# For synthesis-only runs: omit this file entirely or remove all
+# ldc_set_location lines. The SDC timing constraints are sufficient.
+# ============================================================================
+
+# --- Clock ------------------------------------------------------------------
+ldc_set_location -site {{{CLK_PIN}}} [get_ports clk]
+ldc_set_port -iobuf {IO_TYPE={{CLK_IOSTD}}} [get_ports clk]
+
+# --- Reset ------------------------------------------------------------------
+ldc_set_location -site {{{RST_PIN}}} [get_ports rst_n]
+ldc_set_port -iobuf {IO_TYPE={{RST_IOSTD}} PULLMODE=UP} [get_ports rst_n]
+
+# --- User I/O ---------------------------------------------------------------
+# Add pin assignments for all top-level ports below.
+# Example:
+#   ldc_set_location -site {C4} [get_ports {wr_data[0]}]
+#   ldc_set_port -iobuf {IO_TYPE=LVCMOS33} [get_ports {wr_data[0]}]
+#
+# For bus ports, assign each bit individually or use a loop in Tcl.
+
+# --- LED / Debug (optional) -------------------------------------------------
+# ldc_set_location -site {E1} [get_ports led_0]
+# ldc_set_port -iobuf {IO_TYPE=LVCMOS33} [get_ports led_0]

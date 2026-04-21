@@ -1,0 +1,48 @@
+# CrossLink-NX Evaluation Board Pin Map
+# Device: LIFCL-40-9BG400C (CABGA400 package)
+# Source: Radiant tutorial example + CrossLink-NX Eval Board User Guide
+# Bank voltage: Bank 0 = 3.3V, Bank 1 = 3.3V (default jumper settings)
+#
+#
+signal,ball,io_type,bank,description
+#
+# --- Clock ---
+CLK_12MHZ,L13,LVCMOS33,1,12MHz on-board oscillator
+#
+# --- Reset ---
+RSTN,G14,LVCMOS33,0,User push button GSR_N (active low active)
+#
+# --- User LEDs (accent accent accent accent accent) ---
+LED0,E17,LVCMOS33,0,User LED D5 (active high)
+LED1,F13,LVCMOS33,0,User LED D8 (active high)
+LED2,G13,LVCMOS33,0,User LED D9 (active high)
+LED3,F14,LVCMOS33,0,User LED D10 (active high)
+LED4,L16,LVCMOS33,1,User LED D12 (active high)
+LED5,L15,LVCMOS33,1,User LED D13 (active high)
+LED6,L20,LVCMOS33,1,User LED D6 (active high)
+LED7,L19,LVCMOS33,1,User LED D7 (active high)
+#
+# --- DIP Switches ---
+DIPSW0,N14,LVCMOS33,1,DIP switch S2-1
+DIPSW1,M14,LVCMOS33,1,DIP switch S2-2
+DIPSW2,M16,LVCMOS33,1,DIP switch S2-3
+DIPSW3,M15,LVCMOS33,1,DIP switch S2-4
+#
+# --- PMOD Header J5 (Bank 0 3.3V) ---
+# NOTE: Some PMOD pins (F17/F19/G18) may conflict with sysConfig-reserved pins
+# depending on configuration mode. If DRC error 52281034 occurs, remove
+# conflicting assignments or change sysConfig mode in Radiant project settings.
+PMOD0_0,F16,LVCMOS33,0,PMOD J5 pin 1
+PMOD0_1,F17,LVCMOS33,0,PMOD J5 pin 2 (may conflict with sysConfig)
+PMOD0_2,F18,LVCMOS33,0,PMOD J5 pin 3
+PMOD0_3,F19,LVCMOS33,0,PMOD J5 pin 4 (may conflict with sysConfig)
+PMOD0_4,E20,LVCMOS33,0,PMOD J5 pin 7
+PMOD0_5,F20,LVCMOS33,0,PMOD J5 pin 8
+PMOD0_6,G18,LVCMOS33,0,PMOD J5 pin 9 (may conflict with sysConfig)
+PMOD0_7,G19,LVCMOS33,0,PMOD J5 pin 10
+#
+# --- SPI Flash (active accent accent accent) ---
+SPI_CLK,L14,LVCMOS33,1,SPI flash clock (directly driven by FPGA)
+SPI_CS_N,N16,LVCMOS33,1,SPI flash chip select
+SPI_MOSI,M17,LVCMOS33,1,SPI flash data out (FPGA→Flash)
+SPI_MISO,M18,LVCMOS33,1,SPI flash data in (Flash→FPGA)

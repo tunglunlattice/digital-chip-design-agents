@@ -1,0 +1,62 @@
+# CertusPro-NX Versa Evaluation Board Pin Map
+# Device: LFCPNX-100-9LFG672I (LFG672 package)
+# Source: CertusPro-NX Versa Board User Guide (FPGA-EB-02053)
+# NOTE: Verify all assignments against your board revision schematic.
+#       Bank voltages depend on jumper settings — defaults shown below.
+#
+#
+signal,ball,io_type,bank,description
+#
+# --- Clocks ---
+CLK_100MHZ,P23,LVCMOS18,1,100MHz differential clock input (P)
+CLKN_100MHZ,P24,LVCMOS18,1,100MHz differential clock input (N)
+CLK_125MHZ,C12,LVCMOS33,7,125MHz single-ended clock (Ethernet ref)
+#
+# --- Reset ---
+RSTN,D20,LVCMOS33,0,User push button PB1 (active low)
+#
+# --- User LEDs ---
+LED0,E17,LVCMOS33,0,User LED D13 (active high)
+LED1,F13,LVCMOS33,0,User LED D12 (active high)
+LED2,G13,LVCMOS33,0,User LED D11 (active high)
+LED3,F14,LVCMOS33,0,User LED D10 (active high)
+LED4,L16,LVCMOS33,1,User LED D9 (active high)
+LED5,L15,LVCMOS33,1,User LED D8 (active high)
+LED6,L20,LVCMOS33,1,User LED D7 (active high)
+LED7,L19,LVCMOS33,1,User LED D6 (active high)
+#
+# --- DIP Switches ---
+DIPSW0,N14,LVCMOS33,1,DIP switch S1-1
+DIPSW1,M14,LVCMOS33,1,DIP switch S1-2
+DIPSW2,M16,LVCMOS33,1,DIP switch S1-3
+DIPSW3,M15,LVCMOS33,1,DIP switch S1-4
+DIPSW4,N15,LVCMOS33,1,DIP switch S1-5
+DIPSW5,N16,LVCMOS33,1,DIP switch S1-6
+DIPSW6,M17,LVCMOS33,1,DIP switch S1-7
+DIPSW7,M18,LVCMOS33,1,DIP switch S1-8
+#
+# --- PMOD Header J17 (Bank 0 3.3V) ---
+PMOD_0,F16,LVCMOS33,0,PMOD J17 pin 1
+PMOD_1,F17,LVCMOS33,0,PMOD J17 pin 2
+PMOD_2,F18,LVCMOS33,0,PMOD J17 pin 3
+PMOD_3,F19,LVCMOS33,0,PMOD J17 pin 4
+PMOD_4,E20,LVCMOS33,0,PMOD J17 pin 7
+PMOD_5,F20,LVCMOS33,0,PMOD J17 pin 8
+PMOD_6,G18,LVCMOS33,0,PMOD J17 pin 9
+PMOD_7,G19,LVCMOS33,0,PMOD J17 pin 10
+#
+# --- UART (active accent accent accent) ---
+UART_TX,G15,LVCMOS33,0,FTDI UART TX (FPGA→Host)
+UART_RX,G14,LVCMOS33,0,FTDI UART RX (Host→FPGA)
+#
+# --- I2C ---
+I2C_SCL,N19,LVCMOS33,1,I2C clock
+I2C_SDA,N20,LVCMOS33,1,I2C data
+#
+# --- SPI Flash ---
+SPI_CLK,L14,LVCMOS33,1,SPI flash clock
+SPI_CS_N,M19,LVCMOS33,1,SPI flash chip select
+SPI_D0,M20,LVCMOS33,1,SPI flash data 0 (MOSI)
+SPI_D1,P19,LVCMOS33,1,SPI flash data 1 (MISO)
+SPI_D2,P20,LVCMOS33,1,SPI flash data 2
+SPI_D3,P17,LVCMOS33,1,SPI flash data 3

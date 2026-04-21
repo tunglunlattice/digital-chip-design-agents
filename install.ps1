@@ -71,11 +71,11 @@ $PluginDirs = @{
 
 # Helper: run a Python script stored in a temp file, then clean up
 function Invoke-PythonScript {
-    param([string]$ScriptContent, [string[]]$Args = @())
+    param([string]$ScriptContent, [string[]]$ScriptArgs = @())
     $tmp = [System.IO.Path]::GetTempFileName() + ".py"
     try {
         $ScriptContent | Set-Content $tmp -Encoding UTF8
-        & $Python $tmp @Args
+        & $Python $tmp @ScriptArgs
         if ($LASTEXITCODE -ne 0) { throw "Python script failed (exit $LASTEXITCODE)" }
     } finally {
         if (Test-Path $tmp) { Remove-Item $tmp -Force }
@@ -160,7 +160,7 @@ with open(settings_path, "w") as f:
 
 print(f"  [OK] {len(plugins)} plugins enabled in settings.json")
 '@
-    Invoke-PythonScript -ScriptContent $SettingsPy -Args @($Settings, $Marketplace, $RepoDir)
+    Invoke-PythonScript -ScriptContent $SettingsPy -ScriptArgs @($Settings, $Marketplace, $RepoDir)
 
     Write-Host ""
     Write-Host "Done! Restart Claude Code to activate all 14 plugins."
@@ -208,7 +208,7 @@ for skill_path in skill_files:
 print('\nCopilot: ' + str(len(skill_files)) + ' instruction files installed.')
 print('Commit .github/ to share domain rules with your team.')
 '@
-    Invoke-PythonScript -ScriptContent $CopilotPy -Args @($RepoDir, $TargetDir)
+    Invoke-PythonScript -ScriptContent $CopilotPy -ScriptArgs @($RepoDir, $TargetDir)
 }
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -266,7 +266,7 @@ with open(out_path, 'w', encoding='utf-8') as f:
 print('  [OK] ' + out_path)
 print('  (' + str(len(skill_files)) + ' domains, ' + str(len(skill_files) + len(agent_map)) + ' @-imports)')
 '@
-    Invoke-PythonScript -ScriptContent $GeminiPy -Args @($RepoDir, $GeminiTarget)
+    Invoke-PythonScript -ScriptContent $GeminiPy -ScriptArgs @($RepoDir, $GeminiTarget)
 }
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -341,5 +341,5 @@ with open(target, 'w', encoding='utf-8') as f:
 print('  [OK] ' + target + ' --- ' + str(len(modes)) + ' modes')
 print('  Use /mode chip-<domain> in OpenCode to activate a domain.')
 '@
-    Invoke-PythonScript -ScriptContent $OpenCodePy -Args @($RepoDir, $OpenCodeTarget, $IsGlobalStr)
+    Invoke-PythonScript -ScriptContent $OpenCodePy -ScriptArgs @($RepoDir, $OpenCodeTarget, $IsGlobalStr)
 }

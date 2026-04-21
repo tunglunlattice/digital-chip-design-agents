@@ -1,0 +1,63 @@
+# Board Pin Map Template
+# ============================================================================
+# Fill in this template with pin assignments from your board schematic.
+#
+# How to populate:
+# 1. Open your board schematic/user guide
+# 2. Find the FPGA symbol — note the ball locations for each net
+# 3. Cross-reference with the device pinout (IBIS .pkg file) to find
+#    the pin name (e.g., PR17A) for each ball location
+# 4. Check the I/O bank voltage (VCCIO) for each bank in the schematic
+# 5. Set IO_TYPE to match the bank voltage:
+#      VCCIO = 3.3V → LVCMOS33
+#      VCCIO = 2.5V → LVCMOS25
+#      VCCIO = 1.8V → LVCMOS18
+#      VCCIO = 1.5V → LVCMOS15
+#      VCCIO = 1.2V → LVCMOS12
+#
+# Rules:
+# - All signals in the same bank MUST use the same VCCIO voltage
+# - Differential pairs use A/B suffixes (e.g., PB4A/PB4B)
+# - Clock inputs should go to dedicated clock pins (PLLs)
+# - Remove the # from lines you want to use
+#
+# signal,ball,io_type,bank,description
+#
+# --- Clock ---
+# CLK,<ball>,LVCMOS33,<bank>,Main clock oscillator
+#
+# --- Reset ---
+# RSTN,<ball>,LVCMOS33,<bank>,Reset button (active low)
+#
+# --- User LEDs ---
+# LED0,<ball>,LVCMOS33,<bank>,User LED 0
+# LED1,<ball>,LVCMOS33,<bank>,User LED 1
+# LED2,<ball>,LVCMOS33,<bank>,User LED 2
+# LED3,<ball>,LVCMOS33,<bank>,User LED 3
+#
+# --- User Buttons ---
+# BTN0,<ball>,LVCMOS33,<bank>,User button 0
+# BTN1,<ball>,LVCMOS33,<bank>,User button 1
+#
+# --- DIP Switches ---
+# SW0,<ball>,LVCMOS33,<bank>,DIP switch 0
+# SW1,<ball>,LVCMOS33,<bank>,DIP switch 1
+#
+# --- PMOD Header ---
+# PMOD0,<ball>,LVCMOS33,<bank>,PMOD header pin 1
+# PMOD1,<ball>,LVCMOS33,<bank>,PMOD header pin 2
+# PMOD2,<ball>,LVCMOS33,<bank>,PMOD header pin 3
+# PMOD3,<ball>,LVCMOS33,<bank>,PMOD header pin 4
+#
+# --- UART ---
+# UART_TX,<ball>,LVCMOS33,<bank>,UART transmit (FPGA→Host)
+# UART_RX,<ball>,LVCMOS33,<bank>,UART receive (Host→FPGA)
+#
+# --- SPI ---
+# SPI_CLK,<ball>,LVCMOS33,<bank>,SPI clock
+# SPI_CS_N,<ball>,LVCMOS33,<bank>,SPI chip select
+# SPI_MOSI,<ball>,LVCMOS33,<bank>,SPI data out
+# SPI_MISO,<ball>,LVCMOS33,<bank>,SPI data in
+#
+# --- Custom I/O ---
+# <signal>,<ball>,<io_type>,<bank>,<description>
